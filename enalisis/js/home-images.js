@@ -1,6 +1,6 @@
 const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
   ? `http://${window.location.hostname}:8787/api`
-  : 'https://enalisis-api.enalisis.workers.dev/api';
+  : 'https://website.enalisis.online/api';
 
 for (const image of document.querySelectorAll('img[data-hero-page]')) {
   image.addEventListener('error', () => {

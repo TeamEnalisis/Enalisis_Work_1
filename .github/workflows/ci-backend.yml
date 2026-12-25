@@ -166,14 +166,11 @@ jobs:
             --failOnCVSS 7
             --suppression ${{ env.BACKEND_DIR }}/.dependency-check-suppressions.xml
 
-      - name: Secret scanning (TruffleHog)
+      - name: Scan repository for secrets (TruffleHog)
         if: always()
         uses: trufflesecurity/trufflehog@main
         with:
           path: .
-          base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || github.event.repository.default_branch }}
-          head: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
-          extra_args: --json
 
       - name: Upload security reports
         uses: actions/upload-artifact@v4
@@ -236,7 +233,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     environment:
       name: production
-      url: https://enalisis-api.enalisis.workers.dev
+      url: https://website.enalisis.online
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -320,7 +317,7 @@ jobs:
 
       - name: Verify production Worker health and CORS
         env:
-          WORKER_URL: https://enalisis-api.enalisis.workers.dev
+          WORKER_URL: https://website.enalisis.online
           FRONTEND_ORIGIN: https://enalisis-frontend-5iz.pages.dev
         run: |
           set -e
@@ -360,7 +357,7 @@ jobs:
           {
             echo "### Cloudflare Worker deployment successful"
             echo "- Worker: enalisis-api"
-            echo "- URL: https://enalisis-api.enalisis.workers.dev"
+            echo "- URL: https://website.enalisis.online"
             echo "- Health and CORS checks: passed"
           } >> "$GITHUB_STEP_SUMMARY"
 

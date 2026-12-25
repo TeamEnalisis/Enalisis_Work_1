@@ -11,7 +11,7 @@ Open **Repository → Settings → Environments → production** and add these t
 
 `CLOUDFLARE_API_TOKEN` is passed onlly to Wrangler deployment steps and is masked by GitHub Actions. No application secret values are passed to deployment commands or written to logs.
 
-The Worker configuration already defines Worker name `enalisis-api`, D1 `enalisis-db`, R2 `enalisis-assests`, KV binding `CACHE`, production origin, and API origin. The Pages deployment targets the existing project `enalisis-frontend`. Do not add object contents or application secrets to CI output; R2 checks are limited to configured resource/object metadata checks.
+The Worker configuration already defines Worker name `enalisis-api`, the custom API domain `website.enalisis.online`, D1 `enalisis-db`, R2 `enalisis-assests`, KV binding `CACHE`, production origin, and API origin. The `website.enalisis.online` custom domain must belong to a zone in this Cloudflare account and be attached to this Worker. The Pages deployment targets the existing project `enalisis-frontend`. Do not add object contents or application secrets to CI output; R2 checks are limited to configured resource/object metadata checks.
 
 ## Resend email
 

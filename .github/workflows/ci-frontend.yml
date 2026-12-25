@@ -218,11 +218,22 @@ jobs:
     timeout-minutes: 10
     needs: build
     steps:
+      - name: Checkout repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
           name: frontend-build
           path: _deploy
+
+      - name: Scan repository for secrets (TruffleHog)
+        if: always()
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: .
 
       - name: Check for security headers in HTML
         run: |
@@ -355,7 +366,7 @@ jobs:
       - name: Verify production Pages and API connectivity
         env:
           FRONTEND_URL: https://enalisis-frontend-5iz.pages.dev
-          API_URL: https://enalisis-api.enalisis.workers.dev/api
+          API_URL: https://website.enalisis.online/api
         run: |
           set -euo pipefail
           PAGE=$(mktemp)

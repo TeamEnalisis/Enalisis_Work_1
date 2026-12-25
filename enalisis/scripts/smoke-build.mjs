@@ -94,7 +94,7 @@ for (const cssFile of await readdir(cssDirectory)) {
 
 const apiClient = await readFile(path.join(root, 'js/api.js'), 'utf8');
 for (const endpoint of [
-  'https://enalisis-api.enalisis.workers.dev/api',
+  'https://website.enalisis.online/api',
   'https://enalisis-api-staging.dpsharma.workers.dev/api',
 ]) {
   if (!apiClient.includes(endpoint)) throw new Error(`Frontend API config is missing ${endpoint}`);

@@ -19,8 +19,8 @@
 - **Admin Dashboard API** — Full CRUD for all content, user management, audit logging, role-based access control
 
 > **Live Demo**: https://enalisis-frontend.pages.dev  
-> **API Endpoint**: https://enalisis-api.enalisis.workers.dev/api
-> **Health Check**: https://enalisis-api.enalisis.workers.dev/api/test
+> **API Endpoint**: https://website.enalisis.online/api
+> **Health Check**: https://website.enalisis.online/api/test
 
 ---
 
@@ -265,7 +265,7 @@ Enalisis-main/
 
 ## API Reference
 
-> **Base URL**: `https://enalisis-api.enalisis.workers.dev/api` (production)
+> **Base URL**: `https://website.enalisis.online/api` (production)
 > **Local**: `http://localhost:8787/api`
 
 All routes prefixed with `/api`. Requests require `Content-Type: application/json` unless `multipart/form-data`. Authenticated routes require `credentials: 'include'` for HttpOnly cookie.
@@ -458,7 +458,7 @@ The frontend auto-detects environment in `enalisis/js/api.js`:
 const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const API_BASE = isLocalHost
   ? `http://${window.location.hostname}:8787/api`
-  : 'https://enalisis-api.enalisis.workers.dev/api';
+  : 'https://website.enalisis.online/api';
 ```
 
 No changes needed for local development.
@@ -578,13 +578,13 @@ npm run deploy
 
 **Verify Deployment**:
 ```bash
-curl https://enalisis-api.enalisis.workers.dev/api/test
+curl https://website.enalisis.online/api/test
 # Should return: {"status":"ok","message":"Enalisis API is running!",...}
 ```
 
 ### Frontend (Cloudflare Pages)
 
-The frontend selects the production Worker URL from `enalisis/js/api.js`; staging uses the staging Worker URL. Keep the Pages origin in the Worker CORS allowlist and deploy with `.github/workflows/ci-frontend.yml`. The production endpoint is the `workers.dev` URL shown above.
+The frontend selects the production Worker URL from `enalisis/js/api.js`; staging uses the staging Worker URL. Keep the Pages origin in the Worker CORS allowlist and deploy with `.github/workflows/ci-frontend.yml`. The production API is available at `https://website.enalisis.online`.
 
 ---
 
@@ -594,8 +594,8 @@ The frontend selects the production Worker URL from `enalisis/js/api.js`; stagin
 
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
-| `ci-backend.yml` | Push / pull request; staging and production deployment | Tests, security scans, Worker deploy and health checks |
-| `ci-frontend.yml` | Push / pull request; staging and production deployment | Build, security checks, Pages deploy and smoke tests |
+| `ci-backend.yml` | Push / pull request; staging and production deployment | Tests, dependency and repository secret scans, Worker deploy and health checks |
+| `ci-frontend.yml` | Push / pull request; staging and production deployment | Build, repository secret scan, Pages deploy and smoke tests |
 | `ci-pr.yml` | Pull requests | Pull request validation |
 
 ### Backend Deploy Flow
