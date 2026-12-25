@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — EnaLisis</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Financila Market Research operations, software development, backtesting, capital protection, compliance, and DevResOps services from EnaLisis.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/services.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<main style="padding-top:var(--nav-h)">
+
+  <!-- HERO -->
+  <section class="services-hero">
+    <div class="max-w">
+      <div class="section-tag" style="color:#60b4f0;border-bottom-color:#60b4f0">What We Do</div>
+      <h1>Services Built<br><span>for Every Type of Trading & Investments</span></h1>
+      <p>From strategic consulting to hands-on operations, EnaLisis covers the full research & Development lifecycle.</p>
+      <div style="display:flex;gap:14px;margin-top:8px;flex-wrap:wrap">
+        <a href="mailto:enalisisteam@gmail.com?subject=Expert%20Consultation%20Request" class="btn btn-primary">Talk to an Expert</a>
+        <a href="enalisis-store.html" class="btn btn-blue-outline">Explore Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SERVICES -->
+  <section id="services-sec" style="background:var(--gray-50)">
+    <div class="max-w">
+      <div class="section-head">
+        <div class="section-tag">Core Services</div>
+        <h2>What We Offer</h2>
+        <p>Practice areas covering every dimension of modern enterprise trading and investment software.</p>
+      </div>
+      <div class="services-grid" id="services-api-grid">
+          <!-- populated by services.js from API -->
+        </div>
+      </div>
+    </section>
+
+  <!-- SOC DETAIL STRIP -->
+  <div class="cyber-strip" id="soc-details">
+    <div class="cyber-inner">
+      <div class="cyber-left">
+        <h2>Research Driven<br><span>Around the Clock</span></h2>
+        <p>Our Tier 1-3 analyst team works in shifts across time zones. Backed by a best-in-class modern stack and market intelligence feeds from 40+ global sources, we observe what others miss.</p>
+        <a href="bot-performance.html" class="btn btn-primary">Bot Performance</a>
+        <div class="cyber-metrics">
+          <div class="cm-item"><div class="cm-num">40sec</div><div class="cm-label">Mean Time to Plan Trades</div></div>
+          <div class="cm-item"><div class="cm-num">6milisec</div><div class="cm-label">Mean Time to Execute</div></div>
+          <div class="cm-item"><div class="cm-num">500M+</div><div class="cm-label">Securities & Pattern Analyzed Daily</div></div>
+          <div class="cm-item"><div class="cm-num">Compliance</div><div class="cm-label">Fully Compliant with regulatory bodies</div></div>
+        </div>
+      </div>
+      <div class="cyber-right">
+        <img src="assets/security-fallback.svg" data-hero-page="security" alt="Security operations and trading risk monitoring workspace" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section style="padding:80px 24px;background:#fff;text-align:center">
+    <div class="max-w">
+      <div class="section-tag">Get Started</div>
+      <h2 style="font-family:var(--font-head);font-size:clamp(36px,4vw,52px);font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-1px;margin-bottom:16px">Ready to Trade<br>and Invest Smartly?</h2>
+      <p style="font-size:17px;color:var(--gray-500);max-width:480px;margin:0 auto 36px;font-weight:300">Schedule a no-obligation consultation with our market advisors. We'll assess your current routine and recommend the right methods.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a href="careers.html" class="btn btn-primary">Call Us +917457940111</a>
+        <a href="products.html" class="btn btn-blue-outline">Email Us enalisisteam@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-placeholder"></div>
+
+
+<!-- Service Detail Modal -->
+<div class="modal-overlay" id="service-detail-overlay" style="align-items:flex-start;padding:40px 24px;overflow-y:auto">
+  <div class="modal" style="max-width:640px;width:100%">
+    <button class="modal-close" onclick="closeServiceDetail()" aria-label="Close">&times;</button>
+    <h3 id="service-detail-title" style="font-family:var(--font-head);font-size:26px;font-weight:800;text-transform:uppercase;color:var(--gray-900);margin-bottom:24px"></h3>
+    <div id="service-detail-body"></div>
+  </div>
+</div>
+<script src="js/partials.js"></script>
+<script src="js/shared.js"></script>
+<script type="module" src="js/home-images.js"></script>
+<script>
+  injectNav('services.html');
+  injectFooter();
+</script>
+<script type="module" src="js/services.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+# ================================================================
+# Enalisis — Backend CI/CD Pipeline (Production Ready)
+# ================================================================
+# Features:
+# - Lint → Test → Security Scan → Worker Build → Cloudflare deployment
+# - Comprehensive security scanning (npm audit, OWASP, secrets)
+# - Artifact retention & deployment summaries
+# - Slack/Discord notifications (configurable)
+# ================================================================
+
+name: Backend CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'enalisis/backend/**'
+      - '.github/workflows/ci-backend.yml'
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'enalisis/backend/**'
+# ─── Global Configuration ───────────────────────────────────────
+env:
+  NODE_VERSION: '22.24.0'
+  NPM_VERSION: '10.9.9'
+  BACKEND_DIR: 'enalisis/backend'
+  WRANGLER_VERSION: '4.176.0'
+
+# ─── Permissions ────────────────────────────────────────────────
+permissions:
+  contents: read
+
+# ─── Concurrency Control ────────────────────────────────────────
+concurrency:
+  group: backend-${{ github.ref }}-${{ github.workflow }}
+  cancel-in-progress: true
+
+# ─── Jobs ───────────────────────────────────────────────────────
+jobs:
+  # ═══════════════════════════════════════════════════════════════
+  # STAGE 1: LINT & TYPE CHECK
+  # ═══════════════════════════════════════════════════════════════
+  lint:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: ${{ env.BACKEND_DIR }}/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ${{ env.BACKEND_DIR }}
+        run: |
+          npm install --global "npm@${NPM_VERSION}"
+          test "$(npm --version)" = "${{ env.NPM_VERSION }}"
+          npm ci --prefer-offline --no-audit --no-fund
+ 
+      - name: Run ESLint
+        working-directory: ${{ env.BACKEND_DIR }}
+        run: npm run lint
+
+  # ═══════════════════════════════════════════════════════════════
+  # STAGE 2: UNIT & INTEGRATION TESTS
+  # ═══════════════════════════════════════════════════════════════
+  test:
+    name: Unit & Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: ${{ env.BACKEND_DIR }}/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ${{ env.BACKEND_DIR }}
+        run: |
+          npm install --global "npm@${NPM_VERSION}"
+          test "$(npm --version)" = "${{ env.NPM_VERSION }}"
+          npm ci --prefer-offline --no-audit --no-fund
+
+      - name: Run unit and integration tests
+        working-directory: ${{ env.BACKEND_DIR }}
+        run: |
+          npm test -- --test-reporter=spec > test-results.txt 2>&1
+          cat test-results.txt
+
+      - name: Validate complete D1 schema and incremental migrations locally
+        working-directory: ${{ env.BACKEND_DIR }}
+        run: |
+          npx wrangler@${{ env.WRANGLER_VERSION }} d1 execute enalisis-db --local --file=schema/001_schema.sql
+          npx wrangler@${{ env.WRANGLER_VERSION }} d1 execute enalisis-db --local --file=schema/003_applications_resume_url.sql
+          npx wrangler@${{ env.WRANGLER_VERSION }} d1 execute enalisis-db --local --file=schema/004_company_publications.sql
+          npx wrangler@${{ env.WRANGLER_VERSION }} d1 execute enalisis-db --local --file=schema/005_app_store.sql
+          npx wrangler@${{ env.WRANGLER_VERSION }} d1 execute enalisis-db --local --file=schema/002_seed.sql
+          npx wrangler@${{ env.WRANGLER_VERSION }} d1 migrations apply enalisis-db --local
+          npx wrangler@${{ env.WRANGLER_VERSION }} d1 migrations list enalisis-db --local
+
+      - name: Upload test coverage
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: ${{ env.BACKEND_DIR }}/test-results.txt
+          if-no-files-found: error
+          retention-days: 7
+  # ═══════════════════════════════════════════════════════════════
+  # STAGE 3: SECURITY SCANNING
+  # ═══════════════════════════════════════════════════════════════
+  security:
+    name: Security Scanning
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: ${{ env.BACKEND_DIR }}/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ${{ env.BACKEND_DIR }}
+        run: |
+          npm install --global "npm@${NPM_VERSION}"
+          test "$(npm --version)" = "${{ env.NPM_VERSION }}"
+          npm ci --prefer-offline --no-audit --no-fund
+
+      - name: Audit all locked dependencies
+        working-directory: ${{ env.BACKEND_DIR }}
+        run: npm audit --audit-level=high --json > npm-audit-report.json
+
+      - name: Run OWASP Dependency Check (via GitHub Action)
+        if: always()
+        uses: dependency-check/Dependency-Check_Action@main
+        id: depcheck
+        with:
+          project: 'enalisis-backend'
+          path: ${{ env.BACKEND_DIR }}
+          format: 'JSON'
+          out: 'dependency-check-report'
+          args: >
+            --failOnCVSS 7
+            --suppression ${{ env.BACKEND_DIR }}/.dependency-check-suppressions.xml
+
+      - name: Secret scanning (TruffleHog)
+        if: always()
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: .
+          base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || (github.event.before != '0000000000000000000000000000000000000000' && github.event.before) || github.event.repository.default_branch }}
+          head: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          extra_args: --json
+
+      - name: Upload security reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-reports
+          path: |
+            ${{ env.BACKEND_DIR }}/npm-audit-report.json
+            ${{ env.BACKEND_DIR }}/dependency-check-report/
+          retention-days: 30
+
+  # ═══════════════════════════════════════════════════════════════
+  # STAGE 4: BUILD & VALIDATE
+  # ═══════════════════════════════════════════════════════════════
+  build:
+    name: Build & Validate Worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: [lint, test, security]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: ${{ env.BACKEND_DIR }}/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ${{ env.BACKEND_DIR }}
+        run: |
+          npm install --global "npm@${NPM_VERSION}"
+          test "$(npm --version)" = "${{ env.NPM_VERSION }}"
+          npm ci --prefer-offline --no-audit --no-fund
+
+      - name: Build Worker bundle (Wrangler dry-run)
+        id: worker-build
+        working-directory: ${{ env.BACKEND_DIR }}
+        run: |
+          npx wrangler@${{ env.WRANGLER_VERSION }} deploy \
+            --dry-run \
+            --outdir worker-build
+          test -s worker-build/index.js
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-worker-build
+          path: ${{ env.BACKEND_DIR }}/worker-build/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy-production:
+    name: Deploy Worker to Production
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [lint, test, security, build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment:
+      name: production
+      url: https://enalisis-api.enalisis.workers.dev
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python for Cloudflare diagnostics
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate Cloudflare credentials and resources
+        working-directory: ${{ env.BACKEND_DIR }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PAGES_PROJECT_NAME: enalisis-frontend
+        run: python scripts/validate_cloudflare.py
+
+      - name: Setup Node.js for Worker deployment
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Back up and apply pending D1 migrations
+        working-directory: ${{ env.BACKEND_DIR }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes "wrangler@${WRANGLER_VERSION}" d1 migrations list enalisis-db --remote
+          npx --yes "wrangler@${WRANGLER_VERSION}" d1 migrations apply enalisis-db --remote
+          npx --yes "wrangler@${WRANGLER_VERSION}" d1 migrations list enalisis-db --remote
+
+      - name: Deploy Worker with bounded network retry
+        id: deploy-worker
+        working-directory: ${{ env.BACKEND_DIR }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_VERSION: ${{ env.WRANGLER_VERSION }}
+          WRANGLER_LOG: debug
+          WRANGLER_LOG_SANITIZE: 'true'
+          WRANGLER_LOG_PATH: /tmp/wrangler-logs
+        run: |
+          set -uo pipefail
+          for attempt in 1 2 3 4 5; do
+            output_file=$(mktemp)
+            if npx --yes "wrangler@$WRANGLER_VERSION" deploy >"$output_file" 2>&1; then
+              cat "$output_file"
+              exit 0
+            else
+              status=$?
+            fi
+
+            if grep -Eqi 'fetch failed|network|ECONNRESET|ETIMEDOUT|EAI_AGAIN|ENETUNREACH|socket hang up' "$output_file"; then
+              echo "Worker deployment encountered a transient network error (attempt $attempt/5)."
+              grep -Ei 'fetch failed|network|ECONNRESET|ETIMEDOUT|EAI_AGAIN|ENETUNREACH|socket hang up' "$output_file" || true
+              if [ "$attempt" -lt 5 ]; then sleep $((attempt * 10)); continue; fi
+            else
+              cat "$output_file"
+              exit "$status"
+            fi
+          done
+          echo "::error::Worker deployment failed after 5 attempts due to network errors."
+          for log_file in /tmp/wrangler-logs/*.log; do
+            if [ -f "$log_file" ]; then tail -n 60 "$log_file"; fi
+          done
+          echo "Unauthenticated Cloudflare connectivity probes (no secrets):"
+          curl --silent --show-error --connect-timeout 5 --max-time 10 \
+            -o /dev/null -w 'curl probe: HTTP %{http_code}, remote IP %{remote_ip}\n' \
+            https://api.cloudflare.com/client/v4/ips || true
+          node --input-type=module -e '
+            try {
+              const response = await fetch("https://api.cloudflare.com/client/v4/ips", { signal: AbortSignal.timeout(10000) });
+              console.log(`Node fetch probe reached Cloudflare API (HTTP ${response.status}).`);
+            } catch (error) {
+              const cause = error.cause ?? error;
+              console.log(`Node fetch probe failed: ${cause.code ?? cause.name}: ${cause.message ?? error.message}`);
+            }
+          '
+          exit 1
+
+      - name: Verify production Worker health and CORS
+        env:
+          WORKER_URL: https://enalisis-api.enalisis.workers.dev
+          FRONTEND_ORIGIN: https://enalisis-frontend-5iz.pages.dev
+        run: |
+          set -e
+          BODY=$(mktemp)
+          HEALTHY=false
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if curl -fsS --connect-timeout 5 --max-time 15 "$WORKER_URL/api/test" -o "$BODY" \
+              && jq -e '.status == "ok"' "$BODY" >/dev/null; then
+              HEALTHY=true
+              break
+            fi
+            echo "Worker health check $attempt/8 failed; waiting before retry."
+            sleep 10
+          done
+          test "$HEALTHY" = true || { echo "::error::Worker health check failed at $WORKER_URL/api/test"; exit 1; }
+
+          HEADERS=$(mktemp)
+          STATUS=$(curl -sS --connect-timeout 5 --max-time 15 -o /dev/null -D "$HEADERS" -w '%{http_code}' \
+            -H "Origin: $FRONTEND_ORIGIN" \
+            -H 'Access-Control-Request-Method: GET' \
+            -X OPTIONS "$WORKER_URL/api/test")
+          test "$STATUS" = 204
+          grep -qi "^access-control-allow-origin: $FRONTEND_ORIGIN" "$HEADERS"
+
+          # This route queries D1 and returns either the stable R2 Worker URL,
+          # a legacy HTTPS URL, or an empty image for the local SVG fallback.
+          HERO=$(mktemp)
+          curl -fsS --connect-timeout 5 --max-time 15 "$WORKER_URL/api/hero?page=home" -o "$HERO"
+          jq -e 'has("image_url") and has("alt_text")' "$HERO" >/dev/null
+          IMAGE_URL=$(jq -r '.image_url // empty' "$HERO")
+          if [[ "$IMAGE_URL" == "$WORKER_URL/api/image?key="* ]]; then
+            curl -fsS --connect-timeout 5 --max-time 20 -o /dev/null "$IMAGE_URL"
+          fi
+
+      - name: Deployment summary
+        run: |
+          {
+            echo "### Cloudflare Worker deployment successful"
+            echo "- Worker: enalisis-api"
+            echo "- URL: https://enalisis-api.enalisis.workers.dev"
+            echo "- Health and CORS checks: passed"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ═══════════════════════════════════════════════════════════════

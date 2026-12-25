@@ -1,0 +1,69 @@
+.app-store-hero {
+  background: var(--gray-900);
+  color: #fff;
+  padding: clamp(72px, 10vw, 128px) 24px 72px;
+}
+.app-store-hero .section-tag { color: #8fcfff; }
+.app-store-hero h1 {
+  font-family: var(--font-head);
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 800;
+  line-height: .98;
+  margin: 18px 0;
+  text-transform: uppercase;
+}
+.app-store-hero p { color: rgba(255,255,255,.68); font-size: 17px; line-height: 1.7; }
+.app-store-section, .app-detail-section { padding: clamp(48px, 7vw, 88px) 24px; }
+.app-store-section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 28px; }
+.app-store-section-heading h2 {
+  color: var(--gray-900);
+  font-family: var(--font-head);
+  font-size: clamp(28px, 4vw, 40px);
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+.apps-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.app-card {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: 24px;
+}
+.app-card-heading { align-items: center; display: flex; gap: 16px; }
+.app-icon { background: var(--gray-100); border-radius: 16px; height: 64px; object-fit: cover; width: 64px; }
+.app-card h3, .app-detail h1 { color: var(--gray-900); font-family: var(--font-head); font-size: 22px; line-height: 1.2; }
+.app-card-meta { color: var(--gray-500); font-size: 13px; margin-top: 5px; }
+.app-card-description { color: var(--gray-600); line-height: 1.7; margin: 20px 0; overflow-wrap: anywhere; }
+.app-card .btn { align-self: flex-start; margin-top: auto; }
+.app-store-state {
+  border: 1px dashed var(--gray-300);
+  border-radius: var(--radius-lg);
+  color: var(--gray-600);
+  grid-column: 1 / -1;
+  line-height: 1.7;
+  padding: 32px;
+  text-align: center;
+}
+.app-store-state h2 { color: var(--gray-900); font-family: var(--font-head); margin-bottom: 8px; }
+.app-store-back { display: inline-block; font-weight: 700; margin-bottom: 28px; }
+.app-detail { background: #fff; border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: clamp(24px, 5vw, 48px); }
+.app-detail-header { align-items: center; display: flex; gap: 22px; margin-bottom: 28px; }
+.app-detail-header .app-icon { height: 88px; width: 88px; }
+.app-detail h1 { font-size: clamp(28px, 5vw, 42px); }
+.app-detail-description { color: var(--gray-600); line-height: 1.8; margin-bottom: 28px; white-space: pre-wrap; }
+.app-meta-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); margin-bottom: 28px; }
+.app-meta-item { background: var(--gray-50); border-radius: var(--radius); padding: 16px; }
+.app-meta-item dt { color: var(--gray-500); font-size: 12px; font-weight: 700; margin-bottom: 6px; text-transform: uppercase; }
+.app-meta-item dd { color: var(--gray-900); line-height: 1.5; margin: 0; overflow-wrap: anywhere; }
+.app-screenshots { display: flex; gap: 16px; margin: 28px 0; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
+.app-screenshots img { border: 1px solid var(--gray-200); border-radius: var(--radius); max-height: 520px; max-width: min(78vw, 300px); object-fit: contain; scroll-snap-align: start; }
+.app-install-guidance { background: var(--blue-light); border-radius: var(--radius); color: var(--gray-700); line-height: 1.75; margin-top: 24px; padding: 20px; white-space: pre-wrap; }
+.app-install-guidance h2 { color: var(--gray-900); font-family: var(--font-head); font-size: 18px; margin-bottom: 8px; text-transform: uppercase; }
+@media (max-width: 520px) {
+  .app-detail-header { align-items: flex-start; flex-direction: column; }
+  .app-card { padding: 20px; }
+}

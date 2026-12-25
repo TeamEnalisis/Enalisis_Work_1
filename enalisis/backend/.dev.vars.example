@@ -1,0 +1,14 @@
+# Copy to .dev.vars for local Worker development. Never commit .dev.vars.
+# Generate unique values with: openssl rand -hex 32
+JWT_SECRET=replace-with-a-unique-64-character-hex-secret
+ARGON2_PEPPER=replace-with-a-different-unique-64-character-hex-secret
+CSRF_SECRET=replace-with-another-unique-64-character-hex-secret
+
+# Local Worker settings
+ENVIRONMENT=development
+ALLOWED_ORIGIN=http://localhost:8080
+API_ORIGIN=http://localhost:8787
+FROM_EMAIL=noreply@localhost
+TEAM_EMAIL=team@localhost
+JWT_EXPIRY_SECS=28800
+CACHE_TTL_SECS=300

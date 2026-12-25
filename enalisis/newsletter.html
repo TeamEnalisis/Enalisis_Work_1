@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources &amp; Newsletter — EnaLisis</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Subscribe to the EnaLisis market research intelligence briefing. Weekly market insights, compliance updates, and product news for security professionals.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/newsletter.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<main style="padding-top:var(--nav-h)">
+
+  <!-- HERO -->
+  <section class="newsletter-hero-sec">
+    <div class="newsletter-hero-inner max-w">
+      <div>
+        <div class="section-tag" style="color:#60b4f0;border-bottom-color:#60b4f0">Resources &amp; Newsletter</div>
+        <h1>Research, briefings<br><span>&amp; market insights</span></h1>
+        <p>Browse published EnaLisis research and newsletter issues. Subscribe to receive future updates by email.</p>
+        <form class="nl-form" id="nl-subscribe-form">
+          <label class="sr-only" for="nl-email">Email address</label>
+          <input type="email" id="nl-email" placeholder="Enter your email address" autocomplete="email" required>
+          <button class="btn btn-primary" id="nl-subscribe-btn" type="submit">Subscribe</button>
+        </form>
+        <p class="nl-subscribe-status" id="nl-subscribe-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-resources" aria-labelledby="nl-resources-heading">
+    <div class="max-w">
+      <div class="section-head">
+        <div class="section-tag">Resources</div>
+        <h2 id="nl-resources-heading">Market Papers &amp; Magazines</h2>
+        <p>Published papers and magazines. Read the full item or download its attached file when available.</p>
+      </div>
+      <div class="content-grid" data-publication-list="research" aria-live="polite">
+        <p class="content-state">Loading published items...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE -->
+  <section class="nl-archive">
+    <div class="max-w">
+      <div class="section-head">
+        <div class="section-tag">Archive</div>
+        <h2>Journals</h2>
+        <p>Browse our full library of market intelligence briefings.</p>
+      </div>
+      <div class="nl-filters">
+        <button class="nl-filter-btn active" aria-pressed="true" onclick="filterNewsletters('all', this)">All Topics</button>
+        <button class="nl-filter-btn" aria-pressed="false" onclick="filterNewsletters('Threat Intelligence', this)">Threat Intelligence</button>
+        <button class="nl-filter-btn" aria-pressed="false" onclick="filterNewsletters('Architecture', this)">Architecture</button>
+        <button class="nl-filter-btn" aria-pressed="false" onclick="filterNewsletters('Compliance', this)">Compliance</button>
+        <button class="nl-filter-btn" aria-pressed="false" onclick="filterNewsletters('Cloud', this)">Cloud</button>
+        <button class="nl-filter-btn" aria-pressed="false" onclick="filterNewsletters('Incident Response', this)">Incident Response</button>
+        <button class="nl-filter-btn" aria-pressed="false" onclick="filterNewsletters('Identity', this)">Identity</button>
+        <button class="nl-filter-btn" aria-pressed="false" onclick="filterNewsletters('AI and Security', this)">AI and Security</button>
+      </div>
+      <div class="newsletters-list" id="newsletters-list">
+        <!-- populated by newsletter.js -->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal-overlay" id="nl-detail-overlay" style="align-items:flex-start;padding:40px 24px;overflow-y:auto">
+  <div class="modal" style="max-width:760px;width:100%">
+    <button class="modal-close" onclick="closeNlDetail()" aria-label="Close">&times;</button>
+    <h3 id="nl-detail-title" style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--gray-900);margin-bottom:24px"></h3>
+    <div id="nl-detail-body"></div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/partials.js"></script>
+<script src="js/shared.js"></script>
+<script type="module" src="js/publications.js"></script>
+<script type="module" src="js/newsletter.js"></script>
+<script>
+  injectNav('newsletter.html');
+  injectFooter();
+</script>
+</body>
+</html>

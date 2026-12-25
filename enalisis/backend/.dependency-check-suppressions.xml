@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.4.xsd"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.4.xsd https://dependency-check.github.io/DependencyCheck/dependency-suppression.1.4.xsd">
+  <!--
+    Dependency Check Suppressions for Enalisis Backend
+    Only suppress false positives or acceptable risks with justification
+  -->
+  
+  <!-- Example suppression template (remove or customize as needed):
+  <suppress>
+    <notes><![CDATA[
+      Justification: This is a transitive dependency used only in development.
+      The vulnerability cannot be exploited in our production environment.
+    ]]></notes>
+    <packageUrl regex="true">pkg:npm/.*@.*</packageUrl>
+    <cve>CVE-XXXX-XXXX</cve>
+  </suppress>
+  -->
+</suppressions>

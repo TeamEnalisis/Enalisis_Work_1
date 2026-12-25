@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership Portal — EnaLisis</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Secure leadership profile portal for EnaLisis.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/leadership.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main class="leadership-page" style="padding-top:var(--nav-h)">
+  <section class="leadership-shell">
+    <div class="leadership-layout">
+      <div class="leadership-introduction">
+        <div class="section-tag">Leadership</div>
+        <p class="leadership-kicker">The people behind EnaLisis</p>
+        <h1>Built for trust. Led with purpose.</h1>
+        <p class="leadership-summary">
+          EnaLisis brings technology, investment discipline and financial governance together
+          to build secure, reliable products for modern businesses.
+        </p>
+
+        <div class="leadership-team" aria-label="EnaLisis leadership team">
+          <article class="leader-card">
+            <div class="leader-photo" role="img" aria-label="Portrait placeholder for Deepanshu Sharma">
+              <span>DS</span>
+            </div>
+            <div class="leader-copy">
+              <h2>Deepanshu Sharma</h2>
+              <p class="leader-role">Founder &amp; Chief Technology Officer</p>
+              <p class="leader-bio">Leads EnaLisis strategy, technology direction and product innovation.</p>
+            </div>
+          </article>
+
+          <article class="leader-card">
+            <div class="leader-photo" role="img" aria-label="Portrait placeholder for Trayambak Tiwari">
+              <span>TT</span>
+            </div>
+            <div class="leader-copy">
+              <h2>Trayambak Tiwari</h2>
+              <p class="leader-role">Investment Management</p>
+              <p class="leader-bio">Oversees investment strategy, portfolio decisions and financial performance.</p>
+            </div>
+          </article>
+
+          <article class="leader-card">
+            <div class="leader-photo" role="img" aria-label="Portrait placeholder for Tripuresh Tiwari">
+              <span>TT</span>
+            </div>
+            <div class="leader-copy">
+              <h2>Tripuresh Tiwari</h2>
+              <p class="leader-role">Accountant</p>
+              <p class="leader-bio">Manages financial operations, reporting and regulatory compliance.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="leadership-card" id="leadership-login-panel" aria-labelledby="leadership-login-title">
+        <div class="section-tag">Private access</div>
+        <h2 id="leadership-login-title">Leadership Portal</h2>
+        <p>Sign in with an authorized employee ID and password to view your private profile.</p>
+        <form id="leadership-login-form">
+          <label for="leadership-employee-id">Employee ID</label>
+          <input id="leadership-employee-id" name="employee_id" autocomplete="username" required>
+          <label for="leadership-password">Password</label>
+          <input id="leadership-password" name="password" type="password" autocomplete="current-password" required>
+          <p id="leadership-message" class="leadership-message" role="alert" aria-live="polite"></p>
+          <button id="leadership-login-button" class="btn btn-primary" type="submit">Sign in</button>
+        </form>
+      </aside>
+    </div>
+    <section class="leadership-card leadership-profile" id="leadership-profile-panel" hidden aria-labelledby="leadership-profile-name">
+      <div class="leadership-profile-head">
+        <div>
+          <div class="section-tag">Private profile</div>
+          <h1 id="leadership-profile-name"></h1>
+        </div>
+        <button id="leadership-logout-button" class="btn btn-blue-outline" type="button">Sign out</button>
+      </div>
+      <dl class="leadership-details">
+        <div><dt>Employee ID</dt><dd id="leadership-profile-id"></dd></div>
+        <div><dt>Role</dt><dd id="leadership-profile-role"></dd></div>
+        <div><dt>Department</dt><dd id="leadership-profile-department"></dd></div>
+      </dl>
+      <p class="leadership-private-note">This profile is available only to the authenticated, authorized account.</p>
+    </section>
+  </section>
+</main>
+<script src="js/partials.js"></script>
+<script src="js/shared.js"></script>
+<script>injectNav('leadership.html'); injectFooter();</script>
+<script type="module" src="js/leadership.js"></script>
+</body>
+</html>

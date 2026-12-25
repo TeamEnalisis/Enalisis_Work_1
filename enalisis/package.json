@@ -1,0 +1,23 @@
+{
+  "name": "enalisis-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.24.0 <23",
+    "npm": ">=10.9.9 <11"
+  },
+  "scripts": {
+    "lint:html": "htmlhint \"*.html\"",
+    "lint:css": "stylelint \"css/**/*.css\"",
+    "check:js": "for file in js/*.js scripts/*.mjs; do node --check \"$file\"; done",
+    "smoke:build": "node scripts/smoke-build.mjs ../_deploy"
+  },
+  "devDependencies": {
+    "clean-css-cli": "5.6.3",
+    "html-minifier-terser": "7.2.0",
+    "htmlhint": "1.9.2",
+    "stylelint": "18.2.0",
+    "stylelint-config-recommended": "19.1.0",
+    "terser": "5.51.4"
+  }
+}

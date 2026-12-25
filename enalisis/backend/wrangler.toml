@@ -1,0 +1,44 @@
+# ================================================================
+# Enalisis — Cloudflare Workers Configuration
+# ================================================================
+
+name              = "enalisis-api"
+main              = "workers/index.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+workers_dev       = true
+migrations_dir    = "migrations"
+
+# ── D1 Database ────────────────────────────────────
+[[d1_databases]]
+binding       = "DB"
+database_name = "enalisis-db"
+database_id   = "d8155f41-d28c-4aed-a003-0a4c26d24c98"
+
+# ── R2 Buckets ─────────────────────────────────────
+[[r2_buckets]]
+binding     = "R2"
+bucket_name = "enalisis-assests"
+
+# ── KV Namespaces ──────────────────────────────────
+[[kv_namespaces]]
+binding = "CACHE"
+id      = "4b99ac7fa6dc4bcaa4104dd6cecdc0f1"
+
+# ── Environment variables ─────────────────────────
+[vars]
+ENVIRONMENT       = "production"
+ALLOWED_ORIGINS   = "https://enalisis-frontend-5iz.pages.dev,https://enalisis-frontend.pages.dev"
+API_ORIGIN        = "https://enalisis-api.enalisis.workers.dev"
+FROM_EMAIL        = "noreply@enalisis.com"
+TEAM_EMAIL        = "enalisisteam@gmail.com"
+JWT_EXPIRY_SECS   = "28800"
+CACHE_TTL_SECS    = "300"
+
+# Secrets (set via wrangler secret put):
+# JWT_SECRET, RESEND_API_KEY, CSRF_SECRET, ARGON2_PEPPER
+
+# ── Local dev ─────────────────────────────────────
+[dev]
+port           = 8787
+local_protocol = "http"

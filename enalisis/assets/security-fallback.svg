@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract security monitoring interface">
+  <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#061424"/><stop offset="1" stop-color="#075789"/></linearGradient><pattern id="p" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#70c8ff" stroke-opacity=".16"/></pattern></defs>
+  <path fill="url(#g)" d="M0 0h1200v800H0z"/><path fill="url(#p)" d="M0 0h1200v800H0z"/>
+  <g fill="none" stroke="#6bc8ff" stroke-width="8" opacity=".72"><path d="M600 150 830 245v165c0 145-95 220-230 285-135-65-230-140-230-285V245z"/><path d="m495 405 70 70 145-155" stroke-width="18"/></g>
+</svg>

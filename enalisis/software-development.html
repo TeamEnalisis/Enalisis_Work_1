@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Development — EnaLisis</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="EnaLisis software development services and published software products.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/content.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main class="content-page" style="padding-top:var(--nav-h)">
+  <section class="content-hero">
+    <div class="max-w">
+      <div class="section-tag">Services</div>
+      <h1>Software Development</h1>
+      <p>Explore approved software development services. Card details and product/store links are managed through the admin content workflow.</p>
+      <a class="btn btn-primary" href="enalisis-store.html">Browse Enalisis Store</a>
+    </div>
+  </section>
+  <section class="content-section max-w">
+    <div id="software-products" class="content-grid" aria-live="polite">
+      <p class="content-state">Loading software products...</p>
+    </div>
+  </section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="js/partials.js"></script>
+<script src="js/shared.js"></script>
+<script>injectNav('software-development.html'); injectFooter();</script>
+<script type="module" src="js/software-development.js"></script>
+</body>
+</html>

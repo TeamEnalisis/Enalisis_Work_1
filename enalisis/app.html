@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App details — EnaLisis</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Android app version, compatibility, screenshots, and installation information.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/app-store.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main class="app-store-page" style="padding-top:var(--nav-h)">
+  <section class="app-detail-section max-w">
+    <a class="app-store-back" href="enalisis-store.html">Back to Enalisis Store</a>
+    <article id="app-detail" class="app-detail" aria-live="polite">
+      <p class="app-store-state">Loading app details...</p>
+    </article>
+  </section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="js/partials.js"></script>
+<script src="js/shared.js"></script>
+<script>injectNav('enalisis-store.html'); injectFooter();</script>
+<script type="module" src="js/app-store.js"></script>
+</body>
+</html>

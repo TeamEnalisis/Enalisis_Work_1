@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Press &amp; Events — EnaLisis</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Published EnaLisis press updates and events.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/content.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main class="content-page" style="padding-top:var(--nav-h)">
+  <section class="content-hero">
+    <div class="max-w">
+      <div class="section-tag">Company</div>
+      <h1>Press &amp; Events</h1>
+      <p>Published company announcements and events, with dates and media supplied through the publishing workflow.</p>
+    </div>
+  </section>
+  <section class="content-section max-w">
+    <div class="content-grid" data-publication-list="press,event" aria-live="polite">
+      <p class="content-state">Loading press and events...</p>
+    </div>
+  </section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="js/partials.js"></script>
+<script src="js/shared.js"></script>
+<script>injectNav('press.html'); injectFooter();</script>
+<script type="module" src="js/publications.js"></script>
+</body>
+</html>

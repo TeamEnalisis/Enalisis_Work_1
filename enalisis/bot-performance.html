@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bot Performance — EnaLisis</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Bot performance dashboard preview. Live metrics will be available when an owner data source is connected.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/performance.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<main class="performance-page" style="padding-top:var(--nav-h)">
+  <section class="performance-header">
+    <div class="max-w">
+      <div class="performance-heading">
+        <div>
+          <div class="section-tag">Operations Dashboard</div>
+          <h1>Bot Performance</h1>
+          <p>Monitor bot activity and trading metrics. Values remain placeholders until an owner data source is connected.</p>
+        </div>
+        <div class="dashboard-status" role="status">
+          <span class="status-mark" aria-hidden="true"></span>
+          <span>Awaiting owner data</span>
+        </div>
+      </div>
+
+      <div class="dashboard-toolbar">
+        <label for="time-range">Time range</label>
+        <select id="time-range" name="time-range">
+          <option value="24h">Last 24 hours</option>
+          <option value="7d">Last 7 days</option>
+          <option value="30d">Last 30 days</option>
+        </select>
+        <span class="data-notice">Placeholder dashboard — no live data connected</span>
+      </div>
+
+      <div class="metric-grid" aria-label="Bot performance metrics">
+        <article class="metric-card">
+          <h2>Trades executed</h2>
+          <p class="metric-value">&mdash;</p>
+          <p class="metric-note">Awaiting owner data</p>
+        </article>
+        <article class="metric-card">
+          <h2>Win rate</h2>
+          <p class="metric-value">&mdash;</p>
+          <p class="metric-note">Awaiting owner data</p>
+        </article>
+        <article class="metric-card">
+          <h2>Net P&amp;L</h2>
+          <p class="metric-value">&mdash;</p>
+          <p class="metric-note">Awaiting owner data</p>
+        </article>
+        <article class="metric-card">
+          <h2>Average execution time</h2>
+          <p class="metric-value">&mdash;</p>
+          <p class="metric-note">Awaiting owner data</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="performance-content">
+    <div class="max-w">
+      <div class="chart-grid">
+        <article class="dashboard-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Trade activity</h2>
+              <p>Trades over <span data-range-label>the last 24 hours</span></p>
+            </div>
+            <span class="placeholder-label">No data</span>
+          </div>
+          <div class="chart-placeholder" role="img" aria-label="Trade activity chart placeholder. No owner metrics supplied.">
+            <div class="chart-grid-lines" aria-hidden="true"></div>
+            <p>Chart placeholder<br><span>Trade activity data has not been supplied</span></p>
+          </div>
+          <div class="chart-axis"><span>Start of period</span><span>Now</span></div>
+        </article>
+
+        <article class="dashboard-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Execution latency</h2>
+              <p>Execution time over <span data-range-label>the last 24 hours</span></p>
+            </div>
+            <span class="placeholder-label">No data</span>
+          </div>
+          <div class="chart-placeholder" role="img" aria-label="Execution latency chart placeholder. No owner metrics supplied.">
+            <div class="chart-grid-lines" aria-hidden="true"></div>
+            <p>Chart placeholder<br><span>Execution timing data has not been supplied</span></p>
+          </div>
+          <div class="chart-axis"><span>Start of period</span><span>Now</span></div>
+        </article>
+      </div>
+
+      <div class="detail-grid">
+        <section class="dashboard-panel activity-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Recent bot activity</h2>
+              <p>Latest events received from the bot</p>
+            </div>
+          </div>
+          <div class="activity-table-wrap">
+            <table class="activity-table">
+              <thead>
+                <tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Status</th><th scope="col">Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="4" class="empty-activity">No activity data supplied by the owner.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="dashboard-panel source-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Bot status &amp; data source</h2>
+              <p>Connection details for this dashboard</p>
+            </div>
+          </div>
+          <dl class="source-details">
+            <div><dt>Bot status</dt><dd>Awaiting owner data</dd></div>
+            <div><dt>Last updated</dt><dd>Not provided</dd></div>
+            <div><dt>Data source</dt><dd>Not connected</dd></div>
+            <div><dt>Selected period</dt><dd data-selected-range>Last 24 hours</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/partials.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/performance.js"></script>
+<script>
+  injectNav('bot-performance.html');
+  injectFooter();
+</script>
+</body>
+</html>

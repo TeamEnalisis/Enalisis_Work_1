@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers &amp; Internships — EnaLisis</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Join EnaLisis. Full-time, contract, and internship roles in quant research, software engineering, and trading operations.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/careers.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<main style="padding-top:var(--nav-h)">
+
+  <!-- HERO -->
+  <section class="careers-hero">
+    <div class="max-w">
+      <div class="section-tag" style="color:#60b4f0;border-bottom-color:#60b4f0;position:relative">Join EnaLisis</div>
+      <h1>Build the Future of<br><span>Smart Technology</span></h1>
+      <p>Browse current openings, review each role’s requirements, and follow the application instructions provided with the listing.</p>
+      <a href="#open-roles" class="btn btn-primary" style="position:relative">View Open Roles</a>
+    </div>
+  </section>
+
+  <!-- OPEN ROLES -->
+  <section id="open-roles" style="padding:var(--section-pad);background:var(--gray-50)">
+    <div class="max-w">
+      <div class="section-head">
+        <div class="section-tag">Open Positions</div>
+        <h2>Current Openings</h2>
+        <p>Open roles and requirements are maintained by the EnaLisis team. Select a role to review its details and application instructions.</p>
+      </div>
+      <div class="careers-filters">
+        <button class="filter-btn active" onclick="filterJobs('all', this)">All Roles</button>
+        <button class="filter-btn" onclick="filterJobs('full', this)">Full-Time</button>
+        <button class="filter-btn" data-job-filter="intern" onclick="filterJobs('intern', this)">Internships</button>
+        <button class="filter-btn" onclick="filterJobs('contract', this)">Contract</button>
+        <button class="filter-btn" onclick="filterJobs('engineering', this)">Engineering</button>
+        <button class="filter-btn" onclick="filterJobs('security', this)">Security</button>
+        <button class="filter-btn" onclick="filterJobs('operations', this)">Operations</button>
+      </div>
+      <div class="jobs-list" id="jobs-list">
+        <!-- populated by careers.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNSHIP BANNER -->
+  <section id="internships" style="padding:80px 24px;background:var(--blue)">
+    <div class="max-w">
+      <div>
+        <div class="section-tag" style="color:rgba(255,255,255,.7);border-bottom-color:rgba(255,255,255,.5)">Internship Programme</div>
+        <h2 style="font-family:var(--font-head);font-size:clamp(32px,4vw,48px);font-weight:800;text-transform:uppercase;color:#fff;line-height:.95;letter-spacing:-1px;margin-bottom:16px">Launch Your Career<br>in Financial Markets</h2>
+        <p style="font-size:16px;color:rgba(255,255,255,.7);font-weight:300;line-height:1.8;margin-bottom:28px">Internship openings appear in the current roles list when available. Choose an active internship listing to review the role and submit an application. The AICTE internship portal link will be added after owner confirmation.</p>
+        <a href="#open-roles" class="btn" style="background:#fff;color:var(--blue);font-weight:700" onclick="filterJobs('intern', document.querySelector('[data-job-filter=intern]'))">See Internship Roles</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- APPLY MODAL -->
+<div class="modal-overlay" id="apply-modal">
+  <div class="modal" style="max-width:600px" role="dialog" aria-modal="true" aria-labelledby="apply-heading">
+    <button class="modal-close" onclick="closeApplyModal()" aria-label="Close">&times;</button>
+  <h3 id="apply-heading">Apply Now</h3>
+    <div class="modal-role" id="apply-role">Open Position</div>
+    <input type="hidden" id="apply-job-id">
+    <input type="hidden" id="apply-job-title">
+    <div id="job-detail" style="margin-bottom:20px"></div>
+    <div class="form-row"><label for="apply-name">Full Name</label><input type="text" id="apply-name" placeholder="Your full name" autocomplete="name" required></div>
+    <div class="form-row"><label for="apply-email">Email Address</label><input type="email" id="apply-email" placeholder="work@email.com" autocomplete="email" required></div>
+    <div class="form-row"><label for="apply-phone">Phone</label><input type="tel" id="apply-phone" placeholder="+91 ..." autocomplete="tel"></div>
+    <div class="form-row"><label for="apply-linkedin">LinkedIn Profile</label><input type="url" id="apply-linkedin" placeholder="https://linkedin.com/in/..."></div>
+    <div class="form-row">
+      <label for="apply-role-type">Role Type</label>
+      <select id="apply-role-type"><option>Full-Time</option><option>Internship</option><option>Contract</option></select>
+    </div>
+    <div class="form-row"><label for="apply-cover">Cover Note</label><textarea id="apply-cover" placeholder="Tell us why you'd like to join EnaLisis..."></textarea></div>
+    <div class="form-row"><label for="apply-resume">Resume / CV Link</label><input type="url" id="apply-resume" placeholder="Google Drive, Dropbox, or LinkedIn PDF link"></div>
+    <button class="btn btn-primary" id="apply-submit-btn" style="width:100%;justify-content:center;margin-top:8px" onclick="submitApplication()">Submit Application</button>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/partials.js"></script>
+<script src="js/shared.js"></script>
+<script type="module" src="js/careers.js"></script>
+<script>
+  injectNav('careers.html');
+  injectFooter();
+</script>
+</body>
+</html>

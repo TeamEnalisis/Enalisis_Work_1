@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enalisis Store</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Browse published Android applications from EnaLisis.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/app-store.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main class="app-store-page" style="padding-top:var(--nav-h)">
+  <section class="app-store-hero">
+    <div class="max-w">
+      <div class="section-tag">Services / Software</div>
+      <h1>Enalisis Store</h1>
+      <p>Published Android applications and release information.</p>
+    </div>
+  </section>
+  <section class="app-store-section max-w" aria-labelledby="apps-heading">
+    <div class="app-store-section-heading">
+      <div>
+        <div class="section-tag">Android applications</div>
+        <h2 id="apps-heading">Available apps</h2>
+      </div>
+    </div>
+    <div id="apps-grid" class="apps-grid" aria-live="polite">
+      <p class="app-store-state">Loading applications...</p>
+    </div>
+  </section>
+</main>
+<div id="footer-placeholder"></div>
+<script src="js/partials.js"></script>
+<script src="js/shared.js"></script>
+<script>injectNav('enalisis-store.html'); injectFooter();</script>
+<script type="module" src="js/app-store.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+/* ============================================================
+   EnaLisis — Newsletter Page Styles
+   ============================================================ */
+
+.newsletter-hero-sec {
+  background: var(--gray-900);
+  padding: 120px 24px 80px;
+}
+.newsletter-hero-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 780px);
+  align-items: start;
+}
+.newsletter-hero-inner > div { min-width: 0; }
+.newsletter-hero-inner h1 {
+  font-family: var(--font-head);
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #fff;
+  letter-spacing: -1px;
+  line-height: .95;
+  margin-bottom: 20px;
+}
+.newsletter-hero-inner h1 span { color: var(--blue); }
+.newsletter-hero-inner p { font-size: 17px; color: rgba(255,255,255,.45); font-weight: 300; line-height: 1.8; margin-bottom: 32px; }
+
+.nl-form { display: flex; gap: 12px; flex-wrap: wrap; }
+.nl-form input {
+  flex: 1; min-width: min(240px, 100%);
+  padding: 13px 18px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.08);
+  border-radius: var(--radius);
+  font-size: 15px;
+  color: #fff;
+  outline: none;
+  font-family: var(--font-body);
+}
+.nl-form input::placeholder { color: rgba(255,255,255,.35); }
+.nl-form input:focus { border-color: var(--blue); background: rgba(0,120,212,.1); }
+.nl-subscribe-status { color: #fff !important; min-height: 1.5em; margin: 10px 0 0 !important; }
+.sr-only { clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+.nl-resources { background: #fff; padding: var(--section-pad); }
+
+.nl-stats { display: flex; gap: 40px; margin-top: 40px; flex-wrap: wrap; }
+.nl-stat-num { font-family: var(--font-head); font-size: 36px; font-weight: 800; color: var(--blue); line-height: 1; }
+.nl-stat-label { font-size: 12px; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; }
+
+/* Archive section */
+.nl-archive { background: var(--gray-50); padding: var(--section-pad); }
+.nl-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+.nl-filter-btn { padding: 7px 16px; border-radius: 99px; border: 1px solid var(--gray-300); font-size: 13px; font-weight: 600; cursor: pointer; background: #fff; color: var(--gray-600); transition: .15s; font-family: var(--font-body); }
+.nl-filter-btn:hover, .nl-filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.newsletters-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.nl-card { border: 1px solid var(--gray-200); border-radius: var(--radius-lg); padding: 28px; background: #fff; transition: .2s; cursor: default; }
+.nl-card:hover { box-shadow: var(--shadow); border-color: var(--blue); }
+.nl-read-button { background: none; border: 0; color: var(--blue); cursor: pointer; font: 700 14px var(--font-body); margin-top: 16px; padding: 8px 0; }
+.nl-read-button:hover { color: var(--blue-dark); text-decoration: underline; }
+.nl-detail-meta { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.nl-detail-cover { border-radius: var(--radius); filter: saturate(.5); height: 220px; margin-bottom: 24px; object-fit: cover; width: 100%; }
+.nl-detail-content { color: var(--gray-700); font-size: 15px; line-height: 1.85; overflow-wrap: anywhere; }
+.nl-detail-content > * + * { margin-top: 1em; }
+.nl-date { font-size: 11px; color: var(--gray-400); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; font-family: var(--font-mono); }
+.nl-title { font-family: var(--font-head); font-size: 20px; font-weight: 700; text-transform: uppercase; color: var(--gray-900); margin-bottom: 8px; }
+.nl-excerpt { font-size: 13px; color: var(--gray-500); line-height: 1.7; }
+.nl-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: var(--blue-light); color: var(--blue); margin-top: 14px; }
+
+@media (max-width: 768px) { .newsletter-hero-inner { grid-template-columns: 1fr; } }

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Portal — EnaLisis</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="EnaLisis internal employee portal. Team chat, shared documents, and company announcements.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/portal.css">
+<!-- NOTE: Footer is intentionally excluded from portal for full-height layout -->
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<div class="portal-page" style="padding-top:var(--nav-h)">
+
+  <!-- ── LOGIN ── -->
+  <div class="portal-login" id="portal-login">
+    <div class="login-card">
+      <div class="logo-wrap">
+        <a href="index.html" class="nav-logo" aria-label="EnaLisis Home">
+          <span class="logo-ena">Ena</span>
+          <span class="logo-bar"></span>
+          <span class="logo-lisis">Lisis</span>
+        </a>
+      </div>
+      <h2>Employee Portal</h2>
+      <p>Sign in with your Employee ID and admin-provided access code.</p>
+      <div class="login-err" id="login-err">Invalid credentials. Please check your Employee ID and access code.</div>
+      <div class="form-row">
+        <label>Employee ID</label>
+        <input type="text" id="emp-id" placeholder="your id..." autocomplete="off">
+      </div>
+      <div class="form-row">
+        <label>Access Code</label>
+        <input type="password" id="emp-code" placeholder="Admin-provided code">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" id="login-btn" onclick="doLogin()">Sign In</button>
+      <p style="font-size:12px;color:var(--gray-400);margin-top:16px">Contact your administrator if you have not received your access code.</p>
+    </div>
+  </div>
+
+  <!-- ── DASHBOARD ── -->
+  <div class="portal-dashboard" id="portal-dashboard">
+    <div class="portal-layout">
+
+      <!-- Sidebar -->
+      <div class="portal-sidebar">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="sidebar-avatar">EM</div>
+          <div class="sidebar-name" id="sidebar-name">Employee</div>
+          <div class="sidebar-role">EnaLisis Team</div>
+        </div>
+        <div class="sidebar-nav">
+          <a onclick="showPortalPanel('chat')" id="pnav-chat" class="active" role="button" tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <span>Team Chat</span>
+          </a>
+          <a onclick="showPortalPanel('docs')" id="pnav-docs" role="button" tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Documents</span>
+          </a>
+          <a onclick="showPortalPanel('announce')" id="pnav-announce" role="button" tabindex="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span>Announcements</span>
+          </a>
+        </div>
+        <div class="sidebar-logout">
+          <button onclick="doLogout()">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Main content -->
+      <div class="portal-main">
+
+        <!-- CHAT PANEL -->
+        <div class="portal-panel active" id="panel-chat">
+          <div class="portal-panel-head">
+            <h3>Team Chat</h3>
+            <p>Secure internal messaging for EnaLisis employees</p>
+          </div>
+          <div class="chat-layout">
+            <div class="chat-users">
+              <div class="chat-users-head">Team</div>
+              <div id="chat-user-list">
+                <!-- populated by portal.js -->
+              </div>
+            </div>
+            <div class="chat-window">
+              <div class="chat-msgs" id="chat-msgs">
+                <!-- populated by portal.js -->
+              </div>
+              <div class="chat-input-bar">
+                <input type="text" id="chat-input" placeholder="Type a message..." aria-label="Chat message">
+                <button class="chat-send" onclick="sendChatMsg()">Send</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOCS PANEL -->
+        <div class="portal-panel" id="panel-docs">
+          <div class="portal-panel-head">
+            <h3>Documents &amp; Media</h3>
+            <p>Share files, images, and resources with your team</p>
+          </div>
+          <div class="docs-panel-inner">
+            <input type="file" id="file-input" multiple accept="*/*" onchange="handleFileUpload(this)" aria-label="Upload files">
+            <div class="docs-upload-zone" onclick="document.getElementById('file-input').click()" role="button" tabindex="0" aria-label="Upload files">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p><strong>Click to upload</strong> or drag and drop files here</p>
+              <p style="font-size:12px;margin-top:4px;color:var(--gray-400)">Documents, images, PDFs, spreadsheets, and more</p>
+            </div>
+            <div class="docs-grid" id="docs-grid">
+              <!-- populated by portal.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ANNOUNCEMENTS PANEL -->
+        <div class="portal-panel" id="panel-announce">
+          <div class="portal-panel-head">
+            <h3>Announcements</h3>
+            <p>Company news and important updates from leadership</p>
+          </div>
+          <div class="announce-list">
+            <div class="announce-item">
+              <div class="announce-meta">
+                <div class="announce-dot" style="background:#22c55e"></div>
+                <span class="announce-date">December 2, 2025 — Enalisis Company Registration</span>
+              </div>
+              <div class="announce-title">Enalisis became registered entity Dec'25</div>
+              <p class="announce-body">Founder, CEO, CTO, CFO Mr.Deepanshu Sharma, Co-founder and Manager Mr.Trayambak Tiwari </p>
+            </div>
+            <div class="announce-item">
+              <div class="announce-meta">
+                <div class="announce-dot" style="background:var(--blue)"></div>
+                <span class="announce-date">Nov'26 - Admin Office</span>
+              </div>
+              <div class="announce-title">Enalisis HQ</div>
+              <p class="announce-body">Enalisis and their boad members are decided to open their first headquarter. Enalisis headquarter are going to open in Lucknow's Vibhuti Khand(Levana CyberHeights), Gomti Nagar.</p>
+            </div>
+            <div class="announce-item">
+              <div class="announce-meta">
+                <div class="announce-dot" style="background:#f59e0b"></div>
+                <span class="announce-date">Nov'2026 — Operations</span>
+              </div>
+              <div class="announce-title">Trader Hiring</div>
+              <p class="announce-body">Board members of Enalisis decided to hire some traders for trading desk operation. </p>
+            </div>
+            <div class="announce-item">
+              <div class="announce-meta">
+                <div class="announce-dot" style="background:#8b5cf6"></div>
+                <span class="announce-date">Nov'2026-Investments</span>
+              </div>
+              <div class="announce-title">Investment Accumulation</div>
+              <p class="announce-body">Enalisis has started taking investment and window will open from 1st Nov'26 till 1st Decc'26.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div><!-- /portal-page -->
+
+<script src="js/partials.js"></script>
+<script src="js/shared.js"></script>
+<script type="module" src="js/portal.js"></script>
+<script>
+  injectNav('portal.html');
+</script>
+</body>
+</html>
