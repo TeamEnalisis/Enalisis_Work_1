@@ -3,11 +3,12 @@ import { test } from 'node:test';
 import { getCorsHeaders } from './response.js';
 
 const productionOrigins = [
+  'https://website.enalisis.online',
   'https://enalisis-frontend-5iz.pages.dev',
   'https://enalisis-frontend.pages.dev',
 ];
 
-test('CORS allows both configured Enalisis Pages origins', () => {
+test('CORS allows configured Enalisis production frontend origins', () => {
   const env = { ALLOWED_ORIGINS: productionOrigins.join(', ') };
 
   for (const origin of productionOrigins) {

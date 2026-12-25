@@ -284,7 +284,7 @@ jobs:
       deployments: write
     environment:
       name: production
-      url: https://enalisis-frontend-5iz.pages.dev
+      url: https://website.enalisis.online
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -365,33 +365,36 @@ jobs:
 
       - name: Verify production Pages and API connectivity
         env:
-          FRONTEND_URL: https://enalisis-frontend-5iz.pages.dev
-          API_URL: https://website.enalisis.online/api
+          FRONTEND_URL: https://website.enalisis.online
+          PAGES_URL: https://enalisis-frontend-5iz.pages.dev
+          API_URL: https://enalisis-api.enalisis.workers.dev/api
         run: |
           set -euo pipefail
-          PAGE=$(mktemp)
-          PAGE_FAILURE="no successful HTTP response"
-          for attempt in 1 2 3 4 5 6 7 8; do
-            if PAGE_STATUS=$(curl -sS -L --connect-timeout 5 --max-time 20 \
-              -o "$PAGE" -w '%{http_code}' "$FRONTEND_URL/"); then
-              if [[ "$PAGE_STATUS" =~ ^2[0-9][0-9]$ ]]; then
-                if grep -Eqi '<title[^>]*>enalisis' "$PAGE"; then
-                  break
+          for SITE_URL in "$FRONTEND_URL" "$PAGES_URL"; do
+            PAGE=$(mktemp)
+            PAGE_FAILURE="no successful HTTP response"
+            for attempt in 1 2 3 4 5 6 7 8; do
+              if PAGE_STATUS=$(curl -sS -L --connect-timeout 5 --max-time 20 \
+                -o "$PAGE" -w '%{http_code}' "$SITE_URL/"); then
+                if [[ "$PAGE_STATUS" =~ ^2[0-9][0-9]$ ]]; then
+                  if grep -Eqi '<title[^>]*>enalisis' "$PAGE"; then
+                    break
+                  fi
+                  PAGE_FAILURE="HTTP $PAGE_STATUS, but expected Enalisis page title was absent"
+                else
+                  PAGE_FAILURE="homepage returned HTTP $PAGE_STATUS"
                 fi
-                PAGE_FAILURE="HTTP $PAGE_STATUS, but expected Enalisis page title was absent"
               else
-                PAGE_FAILURE="homepage returned HTTP $PAGE_STATUS"
+                PAGE_FAILURE="homepage request failed (DNS, TLS, or connection error)"
               fi
-            else
-              PAGE_FAILURE="homepage request failed (DNS, TLS, or connection error)"
+              echo "Pages homepage check for $SITE_URL attempt $attempt/8 failed: $PAGE_FAILURE"
+              if [ "$attempt" -lt 8 ]; then sleep 10; fi
+            done
+            if [[ ! "${PAGE_STATUS:-}" =~ ^2[0-9][0-9]$ ]] || ! grep -Eqi '<title[^>]*>enalisis' "$PAGE"; then
+              echo "::error::Pages homepage check failed at $SITE_URL/: $PAGE_FAILURE"
+              exit 1
             fi
-            echo "Pages homepage attempt $attempt/8 failed: $PAGE_FAILURE"
-            if [ "$attempt" -lt 8 ]; then sleep 10; fi
           done
-          if [[ ! "${PAGE_STATUS:-}" =~ ^2[0-9][0-9]$ ]] || ! grep -Eqi '<title[^>]*>enalisis' "$PAGE"; then
-            echo "::error::Pages homepage check failed at $FRONTEND_URL/: $PAGE_FAILURE"
-            exit 1
-          fi
 
           API_BODY=$(mktemp)
           API_HEADERS=$(mktemp)
@@ -429,9 +432,22 @@ jobs:
             exit 1
           fi
 
-          for route in privacy.html security-disclosure.html services.html; do
-            status=$(curl -sS -L --connect-timeout 5 --max-time 20 -o /dev/null -w '%{http_code}' "$FRONTEND_URL/$route")
-            [[ "$status" =~ ^2[0-9][0-9]$ ]] || { echo "::error::$route returned HTTP $status"; exit 1; }
+          for ORIGIN in "$FRONTEND_URL" "$PAGES_URL"; do
+            CORS_HEADERS=$(mktemp)
+            CORS_STATUS=$(curl -sS --connect-timeout 5 --max-time 15 -o /dev/null -D "$CORS_HEADERS" -w '%{http_code}' \
+              -H "Origin: $ORIGIN" \
+              -H 'Access-Control-Request-Method: GET' \
+              -X OPTIONS "$API_URL/test")
+            test "$CORS_STATUS" = 204
+            grep -Fqi "access-control-allow-origin: $ORIGIN" "$CORS_HEADERS"
+            grep -Fqi 'access-control-allow-credentials: true' "$CORS_HEADERS"
+          done
+
+          for SITE_URL in "$FRONTEND_URL" "$PAGES_URL"; do
+            for route in privacy.html security-disclosure.html services.html; do
+              status=$(curl -sS -L --connect-timeout 5 --max-time 20 -o /dev/null -w '%{http_code}' "$SITE_URL/$route")
+              [[ "$status" =~ ^2[0-9][0-9]$ ]] || { echo "::error::$SITE_URL/$route returned HTTP $status"; exit 1; }
+            done
           done
 
           HERO=$(mktemp)
@@ -446,7 +462,8 @@ jobs:
         run: |
           {
             echo "### Cloudflare Pages deployment successful"
-            echo "- URL: https://enalisis-frontend-5iz.pages.dev"
+            echo "- Custom domain: https://website.enalisis.online"
+            echo "- Pages URL: https://enalisis-frontend-5iz.pages.dev"
             echo "- Homepage, policy pages, Worker health, CORS, D1 hero query and R2 image route checks: passed"
           } >> "$GITHUB_STEP_SUMMARY"
 

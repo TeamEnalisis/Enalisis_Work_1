@@ -8,7 +8,6 @@ compatibility_date = "2024-09-23"
 compatibility_flags = ["nodejs_compat"]
 workers_dev       = true
 migrations_dir    = "migrations"
-routes            = [{ pattern = "website.enalisis.online", custom_domain = true }]
 
 # ── D1 Database ────────────────────────────────────
 [[d1_databases]]
@@ -29,8 +28,8 @@ id      = "4b99ac7fa6dc4bcaa4104dd6cecdc0f1"
 # ── Environment variables ─────────────────────────
 [vars]
 ENVIRONMENT       = "production"
-ALLOWED_ORIGINS   = "https://enalisis-frontend-5iz.pages.dev,https://enalisis-frontend.pages.dev"
-API_ORIGIN        = "https://website.enalisis.online"
+ALLOWED_ORIGINS   = "https://website.enalisis.online,https://enalisis-frontend-5iz.pages.dev,https://enalisis-frontend.pages.dev"
+API_ORIGIN        = "https://enalisis-api.enalisis.workers.dev"
 FROM_EMAIL        = "noreply@enalisis.com"
 TEAM_EMAIL        = "enalisisteam@gmail.com"
 JWT_EXPIRY_SECS   = "28800"
