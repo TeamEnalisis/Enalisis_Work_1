@@ -12,3 +12,4 @@ FROM_EMAIL=noreply@localhost
 TEAM_EMAIL=team@localhost
 JWT_EXPIRY_SECS=28800
 CACHE_TTL_SECS=300
+TURNSTILE_SECRET=replace-with-your-turnstile-secret-key

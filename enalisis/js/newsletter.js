@@ -213,7 +213,8 @@ async function subscribeNewsletter() {
   if (btn) { btn.disabled = true; btn.textContent = 'Subscribing...'; }
   if (status) status.textContent = '';
   try {
-    await API.subscribe(email);
+    const token = await window.enalisisGetTurnstileToken();
+    await API.subscribe(email, token);
     if (status) status.textContent = 'Subscription submitted.';
     if (input) input.value = '';
   } catch (e) {

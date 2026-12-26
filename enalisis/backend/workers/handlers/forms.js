@@ -16,7 +16,8 @@ import { emailNewApplication, emailApplicationConfirmation,
 
 // ── Turnstile verification (TDD §22) ────────────────────────────
 async function verifyTurnstile(token, env) {
-  if (!env.TURNSTILE_SECRET || env.ENVIRONMENT === 'development') return true;
+  if (env.ENVIRONMENT === 'development' && !env.TURNSTILE_SECRET) return true;
+  if (!env.TURNSTILE_SECRET || typeof token !== 'string' || !token) return false;
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

@@ -11,7 +11,7 @@ function getSecurityHeaders(env) {
   'X-Frame-Options':           'DENY',
   'X-XSS-Protection':          '1; mode=block',
   'Referrer-Policy':            'strict-origin-when-cross-origin',
-  'Content-Security-Policy':   `default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com ${apiOrigin} data:; connect-src 'self' ${apiOrigin}; frame-ancestors 'none'; base-uri 'self';`,
+  'Content-Security-Policy':   `default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com ${apiOrigin} data:; connect-src 'self' ${apiOrigin} https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self';`,
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   };
 }

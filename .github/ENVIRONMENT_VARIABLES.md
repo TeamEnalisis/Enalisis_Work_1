@@ -8,8 +8,9 @@ Open **Repository → Settings → Environments → production** and add these t
 | --- | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | Yes | Account-scoped token with Workers Scripts Edit, Cloudflare Pages Edit, D1 Edit, and R2 read permissions. Used for deploy, D1 backup/migration, and existing D1/R2 resource checks. |
 | `CLOUDFLARE_ACCOUNT_ID` | Yes | Selects the Cloudflare account. |
+| `TURNSTILE_SECRET` | Yes | Turnstile server-side validation secret. The production Worker deploy job pipes it to `wrangler secret put`; it is never written to the repository or logs. |
 
-`CLOUDFLARE_API_TOKEN` is passed onlly to Wrangler deployment steps and is masked by GitHub Actions. No application secret values are passed to deployment commands or written to logs.
+`CLOUDFLARE_API_TOKEN` and `TURNSTILE_SECRET` are passed only to the production Worker deployment step and are masked by GitHub Actions. The Turnstile secret is installed as a Worker runtime secret through Wrangler stdin; the value is not written to logs.
 
 The Worker configuration defines Worker name `enalisis-api`, D1 `enalisis-db`, R2 `enalisis-assests`, KV binding `CACHE`, production origins, and the API origin `https://enalisis-api.enalisis.workers.dev`. The frontend custom domain `website.enalisis.online` belongs to the Cloudflare Pages project `enalisis-frontend`; do not attach that hostname to the Worker. Do not add object contents or application secrets to CI output; R2 checks are limited to configured resource/object metadata checks.
 
@@ -19,7 +20,7 @@ Do not add `RESEND_API_KEY` yet. Email delivery is optional: the Worker skips se
 
 ## Other keys
 
-Worker runtime secrets are managed on the Worker in Cloudflare and are not replaced or cleared by these deploy jobs. `JWT_SECRET` and `ARGON2_PEPPER` are required for authentication and password verification and must already exist as Worker secrets. `RESEND_API_KEY` is optional. If `TURNSTILE_SECRET` is configured, forms require a valid Turnstile token; only configure it when the corresponding widget is present. `CSRF_SECRET` is not currently read by an active request path.
+`JWT_SECRET` and `ARGON2_PEPPER` are required for authentication and password verification and must already exist as Worker secrets. `TURNSTILE_SECRET` is installed from the production GitHub Environment during every Worker deploy; the frontend and forms require valid Turnstile tokens. `RESEND_API_KEY` is optional. `CSRF_SECRET` is not currently read by an active request path.
 
 Worker runtime variables and production resource bindings are read from `enalisis/backend/wrangler.toml`. The frontend is a static Cloudflare Pages build and has no secret runtime variables; its public API URL is in `enalisis/js/api.js`.
 

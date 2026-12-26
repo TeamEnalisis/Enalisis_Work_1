@@ -1,0 +1,43 @@
+body.ena-verification-pending { overflow: hidden; }
+.ena-verification-gate {
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #080c12;
+  color: #f7f9fc;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.ena-verification-card {
+  width: min(100%, 440px);
+  padding: 36px 32px 30px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #121a25, #0c1119);
+  box-shadow: 0 24px 80px rgba(0,0,0,.42);
+  text-align: center;
+}
+.ena-verification-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  place-items: center;
+  border-radius: 14px;
+  background: #13c6d5;
+  color: #071117;
+  font-size: 27px;
+  font-weight: 800;
+}
+.ena-verification-brand { margin: 0 0 22px; color: #13c6d5; font-size: 12px; font-weight: 750; letter-spacing: .2em; }
+.ena-verification-card h1 { margin: 0 0 10px; font-size: clamp(22px, 5vw, 27px); letter-spacing: -.035em; }
+.ena-verification-copy { margin: 0; color: #a9b5c4; font-size: 14px; line-height: 1.6; }
+.ena-verification-progress { display: flex; min-height: 46px; align-items: center; justify-content: center; gap: 11px; margin-top: 25px; color: #d7e0ea; font-size: 13px; }
+.ena-verification-spinner { width: 17px; height: 17px; border: 2px solid rgba(19,198,213,.25); border-top-color: #13c6d5; border-radius: 50%; animation: ena-verify-spin .8s linear infinite; }
+.ena-verification-retry { margin-top: 12px; padding: 10px 18px; border: 0; border-radius: 9px; background: #13c6d5; color: #071117; font: inherit; font-weight: 700; cursor: pointer; }
+.ena-verification-retry[hidden] { display: none; }
+.ena-turnstile-host { position: fixed; left: -10000px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+@keyframes ena-verify-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ena-verification-spinner { animation-duration: 1.8s; } }

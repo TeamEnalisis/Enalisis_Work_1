@@ -157,7 +157,7 @@ async function submitApplication() {
     resume_url:   document.getElementById('apply-resume')?.value     || '',
     role_type:    document.getElementById('apply-role-type')?.value  || 'Full-Time',
     cover_note:   document.getElementById('apply-cover')?.value      || '',
-    cf_turnstile_response: '',   // add Turnstile widget token here when configured
+    cf_turnstile_response: '',
   };
   if (!data.full_name.trim()) { alert('Please enter your full name.'); return; }
   if (!data.email.trim() || !data.email.includes('@')) { alert('Please enter a valid email address.'); return; }
@@ -165,6 +165,7 @@ async function submitApplication() {
 
   if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
   try {
+    data.cf_turnstile_response = await window.enalisisGetTurnstileToken();
     await API.applyJob(data);
     closeApplyModal();
     setTimeout(() => alert('Your application was submitted.'), 100);

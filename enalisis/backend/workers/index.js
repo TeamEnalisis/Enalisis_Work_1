@@ -14,6 +14,38 @@ import {
 // Form handlers
 import { handleSubscribe, handleApply } from './handlers/forms.js';
 
+async function handleHumanVerification(request, env) {
+  if (request.method !== 'POST') {
+    return errorResponse('Method not allowed', 405, null, request, env);
+  }
+  if (env.ENVIRONMENT === 'development' && !env.TURNSTILE_SECRET) {
+    return jsonResponse({ success: true, development: true }, 200, request, env);
+  }
+  if (!env.TURNSTILE_SECRET) {
+    return errorResponse('Human verification is not configured.', 503, null, request, env);
+  }
+
+  const body = await request.json().catch(() => ({}));
+  const token = typeof body.token === 'string' ? body.token : '';
+  if (!token || token.length > 2048) {
+    return errorResponse('A valid verification token is required.', 400, null, request, env);
+  }
+
+  const form = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+  const remoteIp = request.headers.get('CF-Connecting-IP');
+  if (remoteIp) form.set('remoteip', remoteIp);
+  const result = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form,
+  });
+  if (!result.ok) return errorResponse('Verification service is unavailable.', 502, null, request, env);
+  const verification = await result.json().catch(() => ({}));
+  return verification.success
+    ? jsonResponse({ success: true }, 200, request, env)
+    : errorResponse('Human verification failed. Please try again.', 400, null, request, env);
+}
+
 // Employee portal handlers
 import {
   employeeLogin, employeeLogout, getLeadershipProfile, getTeam,
@@ -46,11 +78,15 @@ export default {
     try {
       let response;
 
+      if (r0 === 'verify-human') {
+        response = await handleHumanVerification(request, env);
+      }
+
       // ================================================================
       // PUBLIC ROUTES
       // ================================================================
 
-      if (r0 === 'apps' && method === 'GET') {
+      else if (r0 === 'apps' && method === 'GET') {
         response = await handleApps(request, env, r1 || null);
       }
       else if (r0 === 'settings' && method === 'GET') {
