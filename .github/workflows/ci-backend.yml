@@ -25,7 +25,7 @@ env:
   NODE_VERSION: '22.24.0'
   NPM_VERSION: '10.9.9'
   BACKEND_DIR: 'enalisis/backend'
-  WRANGLER_VERSION: '4.176.0'
+  WRANGLER_VERSION: '4.177.0'
 
 # ─── Permissions ────────────────────────────────────────────────
 permissions:

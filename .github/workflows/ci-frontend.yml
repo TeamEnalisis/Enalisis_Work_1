@@ -318,7 +318,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          WRANGLER_VERSION: '4.176.0'
+          WRANGLER_VERSION: '4.177.0'
           WRANGLER_LOG: debug
           WRANGLER_LOG_SANITIZE: 'true'
           WRANGLER_LOG_PATH: /tmp/wrangler-logs
